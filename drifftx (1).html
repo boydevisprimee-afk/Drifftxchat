@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DRIFFT X — Devis Purge Chat One</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#08080F;--surface:#0F0F1A;--card:#13131F;
+  --accent:#7B5EFF;--accent2:#FF4FBA;--accent3:#00F0C8;
+  --text:#F0EEF8;--muted:#6B6A80;--border:rgba(255,255,255,0.07);
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* BG */
+.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.g1{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(123,94,255,0.15) 0%,transparent 70%);top:-150px;left:-150px;animation:gf 9s ease-in-out infinite;}
+.g2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,186,0.12) 0%,transparent 70%);bottom:-100px;right:-100px;animation:gf 11s ease-in-out infinite reverse;}
+.g3{position:absolute;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(0,240,200,0.09) 0%,transparent 70%);top:45%;left:45%;animation:gf 13s ease-in-out infinite;}
+@keyframes gf{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-40px) scale(1.05);}}
+
+/* PAGES */
+.page{display:none;position:relative;z-index:1;}
+.page.active{display:block;}
+
+/* ── AUTH PAGE ── */
+.auth-wrap{max-width:420px;margin:0 auto;padding:24px 20px 80px;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;}
+.top-logo{display:flex;align-items:center;gap:8px;}
+.tname{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.tbadge{font-size:10px;background:rgba(123,94,255,0.15);border:1px solid rgba(123,94,255,0.3);color:var(--accent);padding:3px 10px;border-radius:20px;letter-spacing:1px;}
+
+.hero{text-align:center;padding:40px 0 28px;animation:fu .8s ease both;}
+@keyframes fu{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+.app-logo{margin:0 auto 20px;width:96px;height:96px;position:relative;}
+.lr{position:absolute;inset:-5px;border-radius:26px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));animation:sp 4s linear infinite;}
+.lr-i{position:absolute;inset:-4px;border-radius:25px;background:var(--bg);}
+.lb{position:absolute;inset:0;border-radius:21px;background:linear-gradient(135deg,#1A1035,#0D0D20);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.lb::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(123,94,255,0.3),rgba(255,79,186,0.2));}
+@keyframes sp{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+.htitle{font-family:'Syne',sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin-bottom:6px;}
+.htitle span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hsub{font-size:13px;color:var(--muted);line-height:1.6;max-width:280px;margin:0 auto 4px;}
+.ctag{font-size:11px;color:rgba(0,240,200,0.7);letter-spacing:1.5px;margin-top:6px;}
+
+.tabs{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:4px;gap:4px;margin-bottom:24px;}
+.tab{flex:1;padding:10px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .25s;}
+.tab.active{background:linear-gradient(135deg,var(--accent),#5B3EDF);color:#fff;box-shadow:0 4px 20px rgba(123,94,255,0.3);}
+
+.fcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;}
+.gbtn{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;margin-bottom:18px;}
+.gbtn:hover{background:rgba(255,255,255,0.06);}
+.divider{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.dline{flex:1;height:1px;background:var(--border);}
+.dtxt{font-size:12px;color:var(--muted);}
+.field{margin-bottom:13px;}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase;}
+.field input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:all .2s;}
+.field input:focus{border-color:rgba(123,94,255,0.5);background:rgba(123,94,255,0.05);}
+.field input::placeholder{color:var(--muted);}
+.sbtn{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--accent),#5B3EDF);color:#fff;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:all .25s;margin-top:4px;position:relative;overflow:hidden;}
+.sbtn:hover{opacity:.9;transform:translateY(-1px);}
+.sbtn:disabled{opacity:.5;cursor:not-allowed;}
+
+.msg{padding:10px 14px;border-radius:10px;font-size:13px;margin-top:12px;display:none;}
+.msg.err{background:rgba(255,60,60,0.1);border:1px solid rgba(255,60,60,0.3);color:#FF6B6B;}
+.msg.ok{background:rgba(0,240,200,0.1);border:1px solid rgba(0,240,200,0.3);color:var(--accent3);}
+
+/* ── HOME PAGE ── */
+.home-wrap{max-width:480px;margin:0 auto;padding:0 0 80px;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(8,8,15,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer;}
+.notif-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;padding:4px;}
+
+/* STORIES */
+.stories{display:flex;gap:12px;padding:16px 20px;overflow-x:auto;scrollbar-width:none;}
+.stories::-webkit-scrollbar{display:none;}
+.story{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;cursor:pointer;}
+.story-ring{width:58px;height:58px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));}
+.story-inner{width:100%;height:100%;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid var(--bg);}
+.story-name{font-size:11px;color:var(--muted);max-width:60px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.add-story .story-ring{background:var(--surface);border:1px dashed var(--border);}
+.add-story .story-inner{background:transparent;font-size:22px;}
+
+/* FEED */
+.feed{padding:0 16px;}
+.post{background:var(--card);border:1px solid var(--border);border-radius:18px;margin-bottom:14px;overflow:hidden;}
+.post-header{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;}
+.post-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;}
+.post-name{font-size:14px;font-weight:500;}
+.post-time{font-size:11px;color:var(--muted);}
+.post-body{padding:0 14px 10px;font-size:14px;line-height:1.6;color:rgba(240,238,248,0.85);}
+.post-media{background:linear-gradient(135deg,rgba(123,94,255,0.15),rgba(255,79,186,0.15));height:180px;display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:8px;}
+.post-actions{display:flex;gap:6px;padding:10px 14px 14px;border-top:1px solid var(--border);}
+.pact{flex:1;padding:8px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px;}
+.pact:hover{background:rgba(255,255,255,0.05);color:var(--text);}
+.pact.liked{color:var(--accent2);border-color:rgba(255,79,186,0.3);}
+
+/* NEW POST */
+.new-post{background:var(--card);border:1px solid var(--border);border-radius:18px;margin:0 16px 14px;padding:14px;display:flex;gap:10px;align-items:center;}
+.np-input{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;}
+.np-input::placeholder{color:var(--muted);}
+.np-btn{padding:10px 16px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--accent),#5B3EDF);color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(8,8,15,0.92);backdrop-filter:blur(16px);border-top:1px solid var(--border);display:flex;padding:10px 0 16px;}
+.bni{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:10px;padding:4px;transition:color .2s;}
+.bni.active{color:var(--accent);}
+.bni svg{width:22px;height:22px;}
+
+/* SECTION HEADERS */
+.sec-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px;}
+.sec-title{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;}
+.sec-see{font-size:12px;color:var(--accent);cursor:pointer;}
+
+/* GAMES */
+.games-scroll{display:flex;gap:12px;padding:0 20px 8px;overflow-x:auto;scrollbar-width:none;}
+.games-scroll::-webkit-scrollbar{display:none;}
+.game-card{flex-shrink:0;width:130px;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .2s;}
+.game-card:hover{transform:translateY(-3px);}
+.game-thumb{height:80px;display:flex;align-items:center;justify-content:center;font-size:30px;}
+.game-info{padding:8px 10px;}
+.game-name{font-size:12px;font-weight:500;margin-bottom:2px;}
+.game-cat{font-size:10px;color:var(--muted);}
+
+/* LEADERBOARD */
+.lb-list{padding:0 16px 8px;}
+.lb-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px;}
+.lb-rank{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;width:28px;text-align:center;}
+.lb-rank.gold{color:#FFB830;}
+.lb-rank.silver{color:#A0A0B0;}
+.lb-rank.bronze{color:#CD7F32;}
+.lb-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
+.lb-name{flex:1;font-size:14px;font-weight:500;}
+.lb-pts{font-size:13px;color:var(--accent);font-weight:500;}
+
+/* CHAT */
+.chat-wrap{max-width:480px;margin:0 auto;padding:0 0 80px;}
+.chat-list{padding:16px;}
+.chat-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;cursor:pointer;transition:background .2s;}
+.chat-item:hover{background:var(--card);}
+.chat-av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;position:relative;}
+.online-dot{position:absolute;bottom:1px;right:1px;width:11px;height:11px;border-radius:50%;background:var(--accent3);border:2px solid var(--bg);}
+.chat-info{flex:1;min-width:0;}
+.chat-name{font-size:14px;font-weight:500;margin-bottom:2px;}
+.chat-preview{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chat-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.chat-time{font-size:11px;color:var(--muted);}
+.unread{background:var(--accent);color:#fff;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
+
+/* PROFILE */
+.profile-wrap{max-width:480px;margin:0 auto;padding:0 0 80px;}
+.prof-header{padding:24px 20px 16px;text-align:center;}
+.prof-av{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;margin:0 auto 12px;}
+.prof-name{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;margin-bottom:4px;}
+.prof-email{font-size:13px;color:var(--muted);margin-bottom:14px;}
+.prof-stats{display:flex;gap:10px;justify-content:center;margin-bottom:16px;}
+.pstat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 20px;text-align:center;}
+.pstat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.pstat-label{font-size:11px;color:var(--muted);margin-top:2px;}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 20px 16px;}
+.badge{background:rgba(123,94,255,0.15);border:1px solid rgba(123,94,255,0.3);color:var(--accent);font-size:11px;padding:4px 12px;border-radius:20px;}
+.logout-btn{margin:16px 20px 0;width:calc(100% - 40px);padding:13px;border-radius:12px;border:1px solid rgba(255,60,60,0.3);background:rgba(255,60,60,0.08);color:#FF6B6B;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;}
+.logout-btn:hover{background:rgba(255,60,60,0.15);}
+</style>
+</head>
+<body>
+
+<div class="bg-glow"><div class="g1"></div><div class="g2"></div><div class="g3"></div></div>
+
+<!-- ══════════════ AUTH PAGE ══════════════ -->
+<div class="page active" id="page-auth">
+<div class="auth-wrap">
+  <div class="topbar">
+    <div class="top-logo">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect width="30" height="30" rx="8" fill="url(#tg)"/><text x="15" y="21" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="13" fill="white">DX</text><defs><linearGradient id="tg" x1="0" y1="0" x2="30" y2="30"><stop stop-color="#7B5EFF"/><stop offset="1" stop-color="#FF4FBA"/></linearGradient></defs></svg>
+      <span class="tname">DRIFFT X</span>
+    </div>
+    <span class="tbadge">BETA</span>
+  </div>
+
+  <div class="hero">
+    <div class="app-logo">
+      <div class="lr"></div><div class="lr-i"></div>
+      <div class="lb">
+        <svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+          <path d="M16 18 L16 50 L28 50 Q44 50 44 34 Q44 18 28 18 Z" fill="none" stroke="url(#lg1)" stroke-width="3.5" stroke-linejoin="round"/>
+          <line x1="48" y1="20" x2="63" y2="36" stroke="url(#lg2)" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="63" y1="20" x2="48" y2="36" stroke="url(#lg2)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="56" cy="44" r="3.5" fill="#00F0C8" opacity="0.9"/>
+          <defs>
+            <linearGradient id="lg1" x1="16" y1="18" x2="44" y2="50"><stop stop-color="#7B5EFF"/><stop offset="1" stop-color="#FF4FBA"/></linearGradient>
+            <linearGradient id="lg2" x1="48" y1="20" x2="63" y2="36"><stop stop-color="#FF4FBA"/><stop offset="1" stop-color="#7B5EFF"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+    <h1 class="htitle">DRIFFT X<br><span>DEVIS PURGE</span></h1>
+    <p class="hsub">Le réseau social nouvelle génération. Chat, jeux, clans et compétitions.</p>
+    <p class="ctag">✦ CRÉÉ PAR DEVIS PRIMEE ✦</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="authTab('login',this)">Connexion</button>
+    <button class="tab" onclick="authTab('register',this)">Inscription</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="fcard" id="f-login">
+    <button class="gbtn" onclick="googleLogin()">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/><path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>
+      Continuer avec Google
+    </button>
+    <div class="divider"><div class="dline"></div><span class="dtxt">ou par email</span><div class="dline"></div></div>
+    <div class="field"><label>Email</label><input type="email" id="li-email" placeholder="ton@email.com"/></div>
+    <div class="field"><label>Mot de passe</label><input type="password" id="li-pass" placeholder="••••••••"/></div>
+    <button class="sbtn" onclick="emailLogin()">Se connecter →</button>
+    <div class="msg" id="li-msg"></div>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="fcard" id="f-register" style="display:none;">
+    <button class="gbtn" onclick="googleLogin()">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/><path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>
+      S'inscrire avec Google
+    </button>
+    <div class="divider"><div class="dline"></div><span class="dtxt">ou par email</span><div class="dline"></div></div>
+    <div class="field"><label>Nom d'utilisateur</label><input type="text" id="rg-name" placeholder="@ton_pseudo"/></div>
+    <div class="field"><label>Email</label><input type="email" id="rg-email" placeholder="ton@email.com"/></div>
+    <div class="field"><label>Mot de passe (min. 6 caractères)</label><input type="password" id="rg-pass" placeholder="••••••••"/></div>
+    <button class="sbtn" onclick="emailRegister()">Créer mon compte →</button>
+    <div class="msg" id="rg-msg"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ HOME PAGE ══════════════ -->
+<div class="page" id="page-home">
+  <div class="home-wrap">
+    <div class="nav">
+      <span class="nav-logo">DRIFFT X</span>
+      <div class="nav-right">
+        <button class="notif-btn">🔔</button>
+        <div class="avatar" id="nav-avatar" onclick="goTo('profile')">?</div>
+      </div>
+    </div>
+
+    <!-- STORIES -->
+    <div class="stories">
+      <div class="story add-story"><div class="story-ring"><div class="story-inner">➕</div></div><span class="story-name">Ma story</span></div>
+      <div class="story"><div class="story-ring"><div class="story-inner">🔥</div></div><span class="story-name">Drifft</span></div>
+      <div class="story"><div class="story-ring"><div class="story-inner">⚡</div></div><span class="story-name">Purge</span></div>
+      <div class="story"><div class="story-ring"><div class="story-inner">🎮</div></div><span class="story-name">Gaming</span></div>
+      <div class="story"><div class="story-ring"><div class="story-inner">🏆</div></div><span class="story-name">Clans</span></div>
+      <div class="story"><div class="story-ring"><div class="story-inner">💜</div></div><span class="story-name">Amis</span></div>
+    </div>
+
+    <!-- NEW POST -->
+    <div class="new-post">
+      <input class="np-input" id="np-input" placeholder="Quoi de neuf ?"/>
+      <button class="np-btn" onclick="publishPost()">Publier</button>
+    </div>
+
+    <!-- GAMES -->
+    <div class="sec-head"><span class="sec-title">Jeux</span><span class="sec-see">Voir tout</span></div>
+    <div class="games-scroll">
+      <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(123,94,255,0.3),rgba(255,79,186,0.2))">⚔️</div><div class="game-info"><div class="game-name">Duel Arena</div><div class="game-cat">Combat • Tous</div></div></div>
+      <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(0,240,200,0.2),rgba(123,94,255,0.2))">🧠</div><div class="game-info"><div class="game-name">Quiz Battle</div><div class="game-cat">Réflexion • Tous</div></div></div>
+      <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(255,140,60,0.2),rgba(255,79,186,0.2))">💃</div><div class="game-info"><div class="game-name">Dance Off</div><div class="game-cat">Fun • Filles</div></div></div>
+      <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(255,79,186,0.2),rgba(0,240,200,0.15))">🎯</div><div class="game-info"><div class="game-name">Sniper X</div><div class="game-cat">Action • Garçons</div></div></div>
+      <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,rgba(123,94,255,0.2),rgba(0,240,200,0.15))">🌟</div><div class="game-info"><div class="game-name">Star Race</div><div class="game-cat">Course • Enfants</div></div></div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div class="sec-head"><span class="sec-title">Classement</span><span class="sec-see">Complet</span></div>
+    <div class="lb-list">
+      <div class="lb-item"><span class="lb-rank gold">1</span><div class="lb-av" style="background:linear-gradient(135deg,#FFB830,#FF8C00)">👑</div><span class="lb-name">Devis Primee</span><span class="lb-pts">9,820 pts</span></div>
+      <div class="lb-item"><span class="lb-rank silver">2</span><div class="lb-av" style="background:linear-gradient(135deg,#7B5EFF,#FF4FBA)">⚡</div><span class="lb-name">PurgeMaster</span><span class="lb-pts">7,440 pts</span></div>
+      <div class="lb-item"><span class="lb-rank bronze">3</span><div class="lb-av" style="background:linear-gradient(135deg,#00F0C8,#7B5EFF)">🔥</div><span class="lb-name">DrifftKing</span><span class="lb-pts">5,210 pts</span></div>
+    </div>
+
+    <!-- FEED -->
+    <div class="sec-head"><span class="sec-title">Publications</span></div>
+    <div class="feed" id="feed">
+      <div class="post">
+        <div class="post-header"><div class="post-avatar">👑</div><div><div class="post-name">Devis Primee</div><div class="post-time">il y a 2 min</div></div></div>
+        <div class="post-media">🔥</div>
+        <div class="post-body">Bienvenue sur DRIFFT X ! Le réseau des légendes est lancé. 🚀</div>
+        <div class="post-actions">
+          <button class="pact" onclick="likePost(this)">❤️ 128</button>
+          <button class="pact">💬 34</button>
+          <button class="pact">🔁 Partager</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CHAT PAGE ══════════════ -->
+<div class="page" id="page-chat">
+  <div class="chat-wrap">
+    <div class="nav"><span class="nav-logo">Messages</span></div>
+    <div class="chat-list">
+      <div class="chat-item"><div class="chat-av" style="background:linear-gradient(135deg,#FFB830,#FF8C00)">👑<div class="online-dot"></div></div><div class="chat-info"><div class="chat-name">Devis Primee</div><div class="chat-preview">Bienvenue dans DRIFFT X ! 🔥</div></div><div class="chat-meta"><span class="chat-time">maintenant</span><span class="unread">3</span></div></div>
+      <div class="chat-item"><div class="chat-av" style="background:linear-gradient(135deg,#7B5EFF,#FF4FBA)">⚡<div class="online-dot"></div></div><div class="chat-info"><div class="chat-name">PurgeMaster</div><div class="chat-preview">T'es prêt pour le duel ce soir ?</div></div><div class="chat-meta"><span class="chat-time">5 min</span><span class="unread">1</span></div></div>
+      <div class="chat-item"><div class="chat-av" style="background:linear-gradient(135deg,#00F0C8,#7B5EFF)">🏆</div><div class="chat-info"><div class="chat-name">Groupe Drifft Clan</div><div class="chat-preview">DrifftKing: On gagne ce soir 💪</div></div><div class="chat-meta"><span class="chat-time">12 min</span></div></div>
+      <div class="chat-item"><div class="chat-av" style="background:linear-gradient(135deg,#FF4FBA,#FF8C60)">🎮</div><div class="chat-info"><div class="chat-name">Gaming Squad</div><div class="chat-preview">Nouveau tournoi disponible !</div></div><div class="chat-meta"><span class="chat-time">1h</span><span class="unread">7</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PROFILE PAGE ══════════════ -->
+<div class="page" id="page-profile">
+  <div class="profile-wrap">
+    <div class="nav"><span class="nav-logo">Mon Profil</span></div>
+    <div class="prof-header">
+      <div class="prof-av" id="prof-av">?</div>
+      <div class="prof-name" id="prof-name">Chargement...</div>
+      <div class="prof-email" id="prof-email"></div>
+      <div class="prof-stats">
+        <div class="pstat"><div class="pstat-num">0</div><div class="pstat-label">Publications</div></div>
+        <div class="pstat"><div class="pstat-num">0</div><div class="pstat-label">Amis</div></div>
+        <div class="pstat"><div class="pstat-num">0</div><div class="pstat-label">Points</div></div>
+      </div>
+      <div class="badges"><span class="badge">🆕 Nouveau membre</span><span class="badge">⚡ DRIFFT X</span></div>
+    </div>
+    <button class="logout-btn" onclick="logout()">Se déconnecter</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bnav" id="bnav" style="display:none;">
+  <button class="bni active" onclick="goTo('home',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Accueil
+  </button>
+  <button class="bni" onclick="goTo('chat',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Chat
+  </button>
+  <button class="bni" onclick="goTo('home',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    Jeux
+  </button>
+  <button class="bni" onclick="goTo('profile',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Profil
+  </button>
+</div>
+
+<!-- ══════════════ FIREBASE ══════════════ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDcJ7ASRLWE5VauZjJUoKp9uX1ABe3t_dw",
+  authDomain: "drifftx.firebaseapp.com",
+  projectId: "drifftx",
+  storageBucket: "drifftx.firebasestorage.app",
+  messagingSenderId: "969336788775",
+  appId: "1:969336788775:web:086e7bb8a4d72fef14bb02"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+function showMsg(id, text, type) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = 'msg ' + type;
+  el.style.display = 'block';
+}
+
+async function saveUser(user, username) {
+  const ref = doc(db, 'users', user.uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) {
+    await setDoc(ref, {
+      uid: user.uid,
+      username: username || user.displayName || user.email.split('@')[0],
+      email: user.email,
+      photoURL: user.photoURL || '',
+      points: 0,
+      friends: 0,
+      posts: 0,
+      createdAt: serverTimestamp()
+    });
+  }
+}
+
+function enterApp(user) {
+  const initials = (user.displayName || user.email || '?')[0].toUpperCase();
+  document.getElementById('nav-avatar').textContent = initials;
+  document.getElementById('prof-av').textContent = initials;
+  document.getElementById('prof-name').textContent = user.displayName || user.email.split('@')[0];
+  document.getElementById('prof-email').textContent = user.email;
+  document.getElementById('page-auth').classList.remove('active');
+  document.getElementById('page-home').classList.add('active');
+  document.getElementById('bnav').style.display = 'flex';
+}
+
+onAuthStateChanged(auth, user => {
+  if (user) enterApp(user);
+});
+
+window.googleLogin = async () => {
+  try {
+    const result = await signInWithPopup(auth, provider);
+    await saveUser(result.user, null);
+    enterApp(result.user);
+  } catch (e) {
+    showMsg('li-msg', '❌ Connexion Google échouée : ' + e.message, 'err');
+    showMsg('rg-msg', '❌ Connexion Google échouée : ' + e.message, 'err');
+  }
+};
+
+window.emailLogin = async () => {
+  const email = document.getElementById('li-email').value;
+  const pass = document.getElementById('li-pass').value;
+  if (!email || !pass) return showMsg('li-msg', '⚠️ Remplis tous les champs.', 'err');
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, pass);
+    enterApp(result.user);
+  } catch (e) {
+    const msgs = {
+      'auth/user-not-found': 'Aucun compte avec cet email.',
+      'auth/wrong-password': 'Mot de passe incorrect.',
+      'auth/invalid-email': 'Email invalide.',
+      'auth/invalid-credential': 'Email ou mot de passe incorrect.'
+    };
+    showMsg('li-msg', '❌ ' + (msgs[e.code] || e.message), 'err');
+  }
+};
+
+window.emailRegister = async () => {
+  const name = document.getElementById('rg-name').value.trim();
+  const email = document.getElementById('rg-email').value;
+  const pass = document.getElementById('rg-pass').value;
+  if (!name || !email || !pass) return showMsg('rg-msg', '⚠️ Remplis tous les champs.', 'err');
+  if (pass.length < 6) return showMsg('rg-msg', '⚠️ Mot de passe trop court (6 min).', 'err');
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, pass);
+    await updateProfile(result.user, { displayName: name });
+    await saveUser(result.user, name);
+    showMsg('rg-msg', '✅ Compte créé ! Bienvenue ' + name + ' 🔥', 'ok');
+    setTimeout(() => enterApp(result.user), 1200);
+  } catch (e) {
+    const msgs = {
+      'auth/email-already-in-use': 'Cet email est déjà utilisé.',
+      'auth/invalid-email': 'Email invalide.',
+      'auth/weak-password': 'Mot de passe trop faible.'
+    };
+    showMsg('rg-msg', '❌ ' + (msgs[e.code] || e.message), 'err');
+  }
+};
+
+window.logout = async () => {
+  await signOut(auth);
+  document.getElementById('page-profile').classList.remove('active');
+  document.getElementById('page-home').classList.remove('active');
+  document.getElementById('page-chat').classList.remove('active');
+  document.getElementById('page-auth').classList.add('active');
+  document.getElementById('bnav').style.display = 'none';
+  document.querySelectorAll('.bni').forEach((b,i) => b.classList.toggle('active', i===0));
+};
+
+window.publishPost = () => {
+  const val = document.getElementById('np-input').value.trim();
+  if (!val) return;
+  const feed = document.getElementById('feed');
+  const user = auth.currentUser;
+  const initials = (user?.displayName || user?.email || '?')[0].toUpperCase();
+  const post = document.createElement('div');
+  post.className = 'post';
+  post.style.animation = 'fu .4s ease both';
+  post.innerHTML = `
+    <div class="post-header"><div class="post-avatar">${initials}</div><div><div class="post-name">${user?.displayName || 'Toi'}</div><div class="post-time">À l'instant</div></div></div>
+    <div class="post-body">${val}</div>
+    <div class="post-actions">
+      <button class="pact" onclick="likePost(this)">❤️ 0</button>
+      <button class="pact">💬 0</button>
+      <button class="pact">🔁 Partager</button>
+    </div>`;
+  feed.prepend(post);
+  document.getElementById('np-input').value = '';
+};
+
+window.likePost = (btn) => {
+  btn.classList.toggle('liked');
+  const n = parseInt(btn.textContent.replace('❤️ ',''));
+  btn.textContent = '❤️ ' + (btn.classList.contains('liked') ? n+1 : n-1);
+};
+</script>
+
+<script>
+window.authTab = (tab, el) => {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('f-login').style.display = tab==='login' ? 'block' : 'none';
+  document.getElementById('f-register').style.display = tab==='register' ? 'block' : 'none';
+};
+
+window.goTo = (page, btn) => {
+  document.querySelectorAll('.page').forEach(p => {
+    if(['page-home','page-chat','page-profile'].includes(p.id)) p.classList.remove('active');
+  });
+  document.getElementById('page-'+page).classList.add('active');
+  if (btn) {
+    document.querySelectorAll('.bni').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+};
+</script>
+</body>
+</html>
